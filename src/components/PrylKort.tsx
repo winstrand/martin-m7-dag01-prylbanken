@@ -6,6 +6,22 @@
 //   - <p className="kort__pris"> som visar priset: anropa formatPris(40) inom { } och skriv " per dag" efter
 // Glöm inte att importera formatPris:
 // import { formatPris } from "../utils/format.ts";
+
+import { formatPris } from '../utils/format'
+
 export default function PrylKort() {
-  return <div>Kort kommer här</div>;
+  const categori: string = 'Verktyg'
+  const pris: number = 40
+  const titel: string = 'Borrmaskin'
+
+  return (
+    <article className="kort">
+      <div className="kort__bild" aria-hidden="true">
+        🔧
+      </div>
+      <h3>{titel}</h3>
+      <p className="kort__kategori">{categori}</p>
+      <p className="kort__pris">{formatPris(pris)} per dag</p>
+    </article>
+  )
 }
