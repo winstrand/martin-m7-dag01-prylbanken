@@ -9,18 +9,24 @@
 
 import { formatPris } from '../utils/format'
 
-export default function PrylKort() {
-  const categori: string = 'Verktyg'
-  const pris: number = 40
-  const titel: string = 'Borrmaskin'
+type PrylProps = {
+  kategori?: string
+  pris?: number
+  namn?: string
+}
 
+export default function PrylKort({
+  kategori = 'Verktyg',
+  pris = 40,
+  namn = 'Borrmaskin'
+}: PrylProps) {
   return (
     <article className="kort">
       <div className="kort__bild" aria-hidden="true">
         🔧
       </div>
-      <h3>{titel}</h3>
-      <p className="kort__kategori">{categori}</p>
+      <h3>{namn}</h3>
+      <p className="kort__kategori">{kategori}</p>
       <p className="kort__pris">{formatPris(pris)} per dag</p>
     </article>
   )
