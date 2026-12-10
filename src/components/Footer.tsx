@@ -3,6 +3,11 @@
 // men ÅRTALET ska komma från JavaScript: new Date().getFullYear() (skriv det inom { }).
 export default function Footer() {
   // TODO: skapa en variabel ar här (en vanlig JavaScript-rad)
+  const artal = new Date().getFullYear()
 
-  return <div>Footer kommer här</div>;
+  return (
+    <footer className="footer">
+      <p>&copy; {artal} Prylbanken</p>
+    </footer>
+  )
 }
